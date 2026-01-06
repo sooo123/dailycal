@@ -1,0 +1,330 @@
+{\rtf1\ansi\ansicpg949\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 :root\{\
+  --bg:#0f0f10;\
+  --card:#151517;\
+  --card2:#121214;\
+  --text:#f3f3f4;\
+  --muted:#b7b7bb;\
+  --line:#2a2a2e;\
+  --accent:#7aa2ff;\
+  --accent2:#b6ffb7;\
+  --shadow: 0 14px 38px rgba(0,0,0,.35);\
+  --radius: 18px;\
+  --radius2: 26px;\
+  --pad: 18px;\
+  --font: 18px;\
+\}\
+html,body\{height:100%\}\
+body\{\
+  margin:0;\
+  background: radial-gradient(1200px 600px at 50% -120px, rgba(122,162,255,.18), transparent 60%),\
+              radial-gradient(900px 520px at 110% 10%, rgba(182,255,183,.10), transparent 55%),\
+              var(--bg);\
+  color:var(--text);\
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Apple SD Gothic Neo, "Noto Sans KR", sans-serif;\
+  -webkit-font-smoothing:antialiased;\
+  text-rendering:optimizeLegibility;\
+  font-size: var(--font);\
+  overflow:hidden;\
+\}\
+[data-theme="light"]\{\
+  --bg:#f6f6f7;\
+  --card:#ffffff;\
+  --card2:#fbfbfc;\
+  --text:#111114;\
+  --muted:#5f5f66;\
+  --line:#e6e6ea;\
+  --accent:#1f5cff;\
+  --accent2:#0a9a4a;\
+  --shadow: 0 14px 38px rgba(0,0,0,.12);\
+  background: radial-gradient(1200px 600px at 50% -120px, rgba(31,92,255,.12), transparent 60%),\
+              radial-gradient(900px 520px at 110% 10%, rgba(10,154,74,.10), transparent 55%),\
+              var(--bg);\
+\}\
+\
+.app\{\
+  max-width: 920px;\
+  margin: 0 auto;\
+  height: 100%;\
+  display:flex;\
+  flex-direction:column;\
+  padding: 0 16px;\
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));\
+\}\
+.top\{\
+  padding-top: calc(14px + env(safe-area-inset-top));\
+  padding-bottom: 12px;\
+  display:flex;\
+  align-items:flex-end;\
+  justify-content:space-between;\
+  gap:12px;\
+\}\
+.brand\{display:flex;flex-direction:column;gap:3px\}\
+.brand .t\{font-weight:820;letter-spacing:-.03em;font-size:1.18em\}\
+.brand .s\{font-size:.86em;color:var(--muted)\}\
+\
+.toolbar\{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end\}\
+.pill, button\{\
+  appearance:none;\
+  border:1px solid var(--line);\
+  background: color-mix(in oklab, var(--card) 92%, transparent);\
+  color:var(--text);\
+  border-radius: 999px;\
+  padding: 10px 12px;\
+  font-size: .9em;\
+  cursor:pointer;\
+  user-select:none;\
+  -webkit-tap-highlight-color: transparent;\
+\}\
+button:active\{transform: translateY(1px)\}\
+.ghost\{background:transparent\}\
+.accent\{\
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--line));\
+  background: color-mix(in oklab, var(--accent) 14%, transparent);\
+\}\
+.pill\{display:flex;align-items:center;gap:10px;padding:9px 12px\}\
+.pill label\{font-size:.84em;color:var(--muted)\}\
+input[type="range"]\{width: 120px\}\
+\
+.surface\{flex:1;min-height:0;position:relative\}\
+.sheet\{\
+  position:absolute;inset:0;\
+  overflow:hidden;\
+  border-radius: var(--radius2);\
+  border:1px solid var(--line);\
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card) 97%, transparent), var(--card2));\
+  box-shadow: var(--shadow);\
+\}\
+.content\{\
+  height:100%;\
+  overflow:auto;\
+  padding: 16px;\
+  padding-bottom: 130px;\
+  scroll-behavior:smooth;\
+\}\
+.view\{animation: viewIn .22s ease-out both;transform-origin:50% 40%\}\
+@keyframes viewIn\{\
+  from\{opacity:0;transform:translateY(10px) scale(.985)\}\
+  to\{opacity:1;transform:translateY(0) scale(1)\}\
+\}\
+\
+.tabbar\{\
+  position:absolute;\
+  left: 16px; right: 16px;\
+  bottom: 14px;\
+  bottom: calc(14px + env(safe-area-inset-bottom));\
+  display:flex; gap:10px;\
+  padding: 10px;\
+  border-radius: 999px;\
+  border:1px solid var(--line);\
+  background: color-mix(in oklab, var(--card) 80%, transparent);\
+  backdrop-filter: blur(10px);\
+  box-shadow: 0 18px 44px rgba(0,0,0,.25);\
+\}\
+.tab\{\
+  flex:1;\
+  display:flex;\
+  gap:8px;\
+  align-items:center;\
+  justify-content:center;\
+  padding: 10px 12px;\
+  border-radius: 999px;\
+  border:1px solid transparent;\
+  color:var(--muted);\
+  background: transparent;\
+\}\
+.tab[data-on="true"]\{\
+  color:var(--text);\
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));\
+  background: color-mix(in oklab, var(--accent) 14%, transparent);\
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent) 8%, transparent);\
+\}\
+.dot\{width:7px;height:7px;border-radius:999px;background:var(--muted);opacity:.75\}\
+.tab[data-on="true"] .dot\{background:var(--accent);opacity:1\}\
+\
+.block\{\
+  border:1px solid var(--line);\
+  background: color-mix(in oklab, var(--card) 93%, transparent);\
+  border-radius: var(--radius);\
+  padding: 16px;\
+\}\
+.row\{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap\}\
+.h2\{font-weight:820;letter-spacing:-.03em;font-size:1.12em\}\
+.muted\{color:var(--muted)\}\
+.small\{font-size:.88em\}\
+\
+.dateTitle\{font-size:1.25em;font-weight:860;letter-spacing:-.04em\}\
+.dateSub\{color:var(--muted);font-size:.9em;margin-top:4px\}\
+.navbtns\{display:flex;gap:8px;align-items:center\}\
+.quote\{margin-top:14px;font-size:1.18em;line-height:1.58;letter-spacing:-.01em;white-space:pre-wrap\}\
+.source\{\
+  margin-top:12px;\
+  color:var(--muted);\
+  font-size:.9em;\
+  display:flex;\
+  justify-content:space-between;\
+  gap:10px;\
+  flex-wrap:wrap;\
+  align-items:center;\
+\}\
+.actions\{display:flex;gap:8px;align-items:center;flex-wrap:wrap\}\
+.heart\{\
+  width:42px;height:42px;border-radius:999px;\
+  display:grid;place-items:center;\
+  padding:0;\
+  font-size:1.05em;\
+\}\
+.heart[data-on="true"]\{\
+  border-color: color-mix(in oklab, var(--accent) 62%, var(--line));\
+  box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--accent) 14%, transparent);\
+\}\
+\
+textarea\{\
+  width:100%;\
+  min-height: 150px;\
+  resize: vertical;\
+  border-radius: 16px;\
+  border:1px solid var(--line);\
+  background: transparent;\
+  color: var(--text);\
+  padding: 14px;\
+  outline:none;\
+  font-size: 1em;\
+  line-height: 1.55;\
+\}\
+\
+.week\{\
+  display:grid;\
+  grid-template-columns: repeat(7, 1fr);\
+  gap:8px;\
+  margin-bottom: 10px;\
+  color: var(--muted);\
+  font-size: .82em;\
+  text-align:center;\
+\}\
+.grid\{\
+  display:grid;\
+  grid-template-columns: repeat(7, 1fr);\
+  gap:8px;\
+\}\
+.cell\{\
+  border:1px solid var(--line);\
+  background: color-mix(in oklab, var(--card) 90%, transparent);\
+  border-radius: 14px;\
+  padding: 10px 10px;\
+  min-height: 72px;\
+  cursor:pointer;\
+  position:relative;\
+  overflow:hidden;\
+  -webkit-tap-highlight-color: transparent;\
+\}\
+.cell[data-muted="true"]\{opacity:.45\}\
+.cell[data-today="true"]\{\
+  border-color: color-mix(in oklab, var(--accent2) 55%, var(--line));\
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent2) 18%, transparent);\
+\}\
+.cell[data-selected="true"]\{\
+  border-color: color-mix(in oklab, var(--accent) 60%, var(--line));\
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--accent) 14%, transparent);\
+  background: color-mix(in oklab, var(--accent) 9%, transparent);\
+\}\
+.num\{font-weight:820;font-size:.95em;display:flex;align-items:center;justify-content:space-between\}\
+.badge\{width:7px;height:7px;border-radius:999px;background:var(--accent);opacity:.85\}\
+.badge[data-off="true"]\{opacity:0\}\
+.preview\{\
+  margin-top: 8px;\
+  color: var(--muted);\
+  font-size: .78em;\
+  line-height: 1.35;\
+  display:-webkit-box;\
+  -webkit-line-clamp: 2;\
+  -webkit-box-orient: vertical;\
+  overflow:hidden;\
+\}\
+\
+.yearGrid\{\
+  display:grid;\
+  grid-template-columns: repeat(2, 1fr);\
+  gap: 12px;\
+  margin-top: 14px;\
+\}\
+@media (min-width: 760px)\{\
+  .yearGrid\{grid-template-columns: repeat(3, 1fr);\}\
+\}\
+.monthCard\{\
+  border:1px solid var(--line);\
+  border-radius: var(--radius);\
+  background: color-mix(in oklab, var(--card) 92%, transparent);\
+  padding: 12px;\
+  cursor:pointer;\
+  -webkit-tap-highlight-color: transparent;\
+\}\
+.monthCard .mt\{font-weight:860;letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-between\}\
+.mini\{margin-top:10px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;opacity:.92\}\
+.mini .mcell\{\
+  border:1px solid color-mix(in oklab, var(--line) 80%, transparent);\
+  border-radius: 8px;\
+  height: 16px;\
+  background: color-mix(in oklab, var(--card2) 90%, transparent);\
+\}\
+.mini .mcell[data-on="true"]\{\
+  background: color-mix(in oklab, var(--accent) 18%, transparent);\
+  border-color: color-mix(in oklab, var(--accent) 32%, transparent);\
+\}\
+\
+.list\{display:flex;flex-direction:column;gap:10px;margin-top:12px\}\
+.item\{\
+  border:1px solid var(--line);\
+  border-radius: var(--radius);\
+  background: color-mix(in oklab, var(--card) 92%, transparent);\
+  padding: 14px;\
+  cursor:pointer;\
+  -webkit-tap-highlight-color: transparent;\
+\}\
+.item .itop\{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap\}\
+.item .idate\{font-weight:820\}\
+.item .iq\{margin-top:8px;color:var(--muted);font-size:.92em;line-height:1.45\}\
+\
+.toast\{\
+  position: fixed;\
+  left: 50%;\
+  bottom: calc(90px + env(safe-area-inset-bottom));\
+  transform: translateX(-50%);\
+  background: color-mix(in oklab, var(--card) 85%, transparent);\
+  border: 1px solid var(--line);\
+  padding: 10px 14px;\
+  border-radius: 999px;\
+  box-shadow: var(--shadow);\
+  opacity: 0;\
+  pointer-events:none;\
+  transition: opacity .18s ease, transform .18s ease;\
+  font-size:.9em;\
+  backdrop-filter: blur(10px);\
+\}\
+.toast.on\{opacity:1;transform:translateX(-50%) translateY(-4px)\}\
+\
+.install\{\
+  position:absolute;\
+  left: 16px; right: 16px;\
+  top: 14px;\
+  padding: 12px 14px;\
+  border-radius: 18px;\
+  border:1px solid var(--line);\
+  background: color-mix(in oklab, var(--card) 85%, transparent);\
+  backdrop-filter: blur(10px);\
+  display:flex;\
+  justify-content:space-between;\
+  gap:12px;\
+  align-items:center;\
+  box-shadow: 0 18px 44px rgba(0,0,0,.18);\
+\}\
+.install__title\{font-weight:820; letter-spacing:-.02em\}\
+.install__sub\{color:var(--muted); font-size:.88em; margin-top:2px\}\
+.install__actions\{display:flex; gap:8px; align-items:center\}\
+}
